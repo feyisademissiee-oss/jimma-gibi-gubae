@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የአባላት አስተያየት መሠብሰቢያ ፎርም</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Noto Sans Ethiopic', 'Nyala', Arial, sans-serif; }
+    body { background: #f0ebf8; margin: 0; padding: 24px 12px; color: #202124; }
+    .container { max-width: 640px; margin: 0 auto; }
+    .card {
+      background: #fff; border-radius: 8px; padding: 24px;
+      margin-bottom: 14px; border: 1px solid #dadce0;
+    }
+    .header-card { border-top: 10px solid #673ab7; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .subtitle { font-weight: bold; font-size: 18px; color: #673ab7; margin: 4px 0 12px; }
+    .note { font-size: 14px; color: #5f6368; margin: 0; }
+    .req { color: #d93025; font-weight: bold; }
+    label.q-title { display: block; font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+    input[type="text"], select, textarea {
+      width: 100%; padding: 10px; border: 1px solid #dadce0;
+      border-radius: 4px; font-size: 15px;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .option-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; }
+    .actions { display: flex; justify-content: space-between; align-items: center; }
+    button {
+      padding: 10px 24px; border-radius: 4px; border: none;
+      font-size: 15px; font-weight: bold; cursor: pointer;
+    }
+    .btn-submit { background: #673ab7; color: #fff; }
+    .btn-submit:disabled { background: #b39ddb; cursor: not-allowed; }
+    .btn-clear { background: transparent; color: #673ab7; }
+    #status { display: none; background: #e6f4ea; border-color: #34a853; font-size: 15px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header-card">
+      <h1>የአባላት አስተያየት መሠብሰቢያ ፎርም</h1>
+      <div class="subtitle">የጅ/ግ/እ/ህ/ኮ/ግቢ ጉባኤ</div>
+      <p class="note">ለመመዝገብ አማርኛ ቋንቋ ብቻ ተጠቀሙ። <span class="req">* የግድ መሞላት ያለበት</span></p>
+    </div>
+
+    <div id="status" class="card"></div>
+
+    <form id="regForm">
+      <!-- 1. ማዕረግ (Honor) -->
+      <div class="card">
+        <label class="q-title" for="honor">ማዕረግ <span class="req">*</span></label>
+        <select id="honor" name="honor" required>
+          <option value="">ይምረጡ</option>
+          <option value="ቄስ">ቄስ</option>
+          <option value="ዲያቆን">ዲያቆን</option>
+          <option value="ምዕመን">ምዕመን</option>
+        </select>
+      </div>
+
+      <!-- 2. ሙሉ ስም -->
+      <div class="card">
+        <label class="q-title" for="fullName">ሙሉ ስም <span class="req">*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="ሙሉ ስምዎን በአማርኛ ይጻፉ" required />
+      </div>
+
+      <!-- 3. ፆታ -->
+      <div class="card">
+        <label class="q-title">ፆታ <span class="req">*</span></label>
+        <div class="option-row"><input type="radio" name="gender" value="ወንድ" id="g1" required /><label for="g1">ወንድ</label></div>
+        <div class="option-row"><input type="radio" name="gender" value="ሴት" id="g2" required /><label for="g2">ሴት</label></div>
+      </div>
+
+      <!-- 4. ኮሌጅ -->
+      <div class="card">
+        <label class="q-title" for="college">ኮሌጅ <span class="req">*</span></label>
+        <select id="college" name="college" required>
+          <option value="">ይምረጡ</option>
+          <option value="Veterinary">Veterinary (እንስሳት ህክምና)</option>
+          <option value="Other">Other (ሌላ)</option>
+        </select>
+      </div>
+
+      <!-- 5. ዲፓርትመንት -->
+      <div class="card">
+        <label class="q-title" for="department">ዲፓርትመንት <span class="req">*</span></label>
+        <input type="text" id="department" name="department" placeholder="ዲፓርትመንትዎን በአማርኛ ይጻፉ" required />
+      </div>
+
+      <!-- 6. ባች -->
+      <div class="card">
+        <label class="q-title" for="batch">ባች (ዓመት) <span class="req">*</span></label>
+        <select id="batch" name="batch" required>
+          <option value="">ይምረጡ</option>
+          <option value="2">2ኛ ዓመት</option>
+          <option value="3">3ኛ ዓመት</option>
+          <option value="4">4ኛ ዓመት</option>
+          <option value="5 (Vet)">5ኛ ዓመት (ለ Vet ብቻ)</option>
+          <option value="6 (Vet)">6ኛ ዓመት (ለ Vet ብቻ)</option>
+        </select>
+      </div>
+
+      <!-- 7. ቋንቋ -->
+      <div class="card">
+        <label class="q-title">ቋንቋ <span class="req">*</span></label>
+        <div class="option-row"><input type="checkbox" name="lang" value="አማርኛ" id="l1" /><label for="l1">አማርኛ</label></div>
+        <div class="option-row"><input type="checkbox" name="lang" value="ኦሮምኛ" id="l2" /><label for="l2">ኦሮምኛ</label></div>
+        <div class="option-row">
+          <input type="checkbox" id="l3" />
+          <input type="text" id="otherLang" placeholder="ሌላ ቋንቋ ካለ ይጥቀሱ..." />
+        </div>
+      </div>
+
+      <!-- 8. የአገልግሎት ክፍል -->
+      <div class="card">
+        <label class="q-title" for="serviceDept">የአገልግሎት ክፍል <span class="req">*</span></label>
+        <input type="text" id="serviceDept" name="serviceDept" placeholder="የሚያገለግሉበትን ክፍል ይጻፉ (ለምሳሌ፡ ትምህርት ክፍል፣ መዝሙር ክፍል...)" required />
+      </div>
+
+      <!-- 9. የግቢ ጉባኤ መርሀግብራት -->
+      <div class="card">
+        <label class="q-title">የግቢ ጉባኤ መርሀግብራት ላይ ትሳተፋለህ/ሽ? (የሚሳተፉባቸውን ይምረጡ) <span class="req">*</span></label>
+        <div class="option-row"><input type="checkbox" name="program" value="ኮርስ" id="p1" /><label for="p1">ኮርስ</label></div>
+        <div class="option-row"><input type="checkbox" name="program" value="ፀሎት" id="p2" /><label for="p2">ፀሎት</label></div>
+        <div class="option-row"><input type="checkbox" name="program" value="ፅዋ" id="p3" /><label for="p3">ፅዋ</label></div>
+        <div class="option-row"><input type="checkbox" name="program" value="የክፍላት መርሀ ግብር ላይ" id="p4" /><label for="p4">የክፍላት መርሀ ግብር ላይ</label></div>
+        <div class="option-row"><input type="checkbox" name="program" value="አልሳተፍም" id="p5" /><label for="p5">አልሳተፍም</label></div>
+      </div>
+
+      <!-- 10. አስተያየት -->
+      <div class="card">
+        <label class="q-title" for="feedback">ተጨማሪ አስተያየት ካለዎት</label>
+        <textarea id="feedback" name="feedback" placeholder="አስተያየትዎን እዚህ ይጻፉ..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">መዝግብ (ላክ)</button>
+        <button type="reset" class="btn-clear" id="resetBtn">ፎርሙን አጽዳ</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // የ Google Web App ሊንክዎን እዚህ ውስጥ ያስገቡ
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwK3RMFYS10zo0NVjpiDWpcwYpAhlWVenesiYHsPPx_mObJ4qUf48graIaCBnZUIWuh2Q/exec';
+
+    const form = document.getElementById('regForm');
+    const statusBox = document.getElementById('status');
+    const submitBtn = document.querySelector('.btn-submit');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const langs = Array.from(document.querySelectorAll('input[name="lang"]:checked')).map(el => el.value);
+      const otherCheck = document.getElementById('l3');
+      const otherText = document.getElementById('otherLang').value.trim();
+      if (otherCheck.checked && otherText) langs.push(otherText);
+
+      if (langs.length === 0) {
+        alert('እባክዎ ቢያንስ አንድ ቋንቋ ይምረጡ።');
+        return;
+      }
+
+      const programs = Array.from(document.querySelectorAll('input[name="program"]:checked')).map(el => el.value);
+      if (programs.length === 0) {
+        alert('እባክዎ የግቢ ጉባኤ መርሀግብራት ተሳትፎዎን ይምረጡ።');
+        return;
+      }
+
+      const genderSelected = document.querySelector('input[name="gender"]:checked');
+
+      const payload = {
+        honor: document.getElementById('honor').value,
+        fullName: document.getElementById('fullName').value.trim(),
+        gender: genderSelected ? genderSelected.value : '',
+        college: document.getElementById('college').value,
+        department: document.getElementById('department').value,
+        batch: document.getElementById('batch').value,
+        languages: langs.join(', '),
+        serviceDept: document.getElementById('serviceDept').value,
+        programs: programs.join(', '),
+        feedback: document.getElementById('feedback').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'በመላክ ላይ...';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusBox.style.display = 'block';
+        statusBox.innerHTML = '<strong>ምዝገባዎ በተሳካ ሁኔታ ተልኳል!</strong><br>እናመሰግናለን፣ ' + payload.honor + ' ' + payload.fullName + '።';
+        form.reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(error => {
+        alert('መላክ አልተቻለም። እባክዎ ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።');
+        console.error(error);
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'መዝግብ (ላክ)';
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      statusBox.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
